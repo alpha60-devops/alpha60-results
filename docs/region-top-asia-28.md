@@ -84,7 +84,7 @@ Ranked **669 distinct media objects** from the 2017–2026 annual repositories b
 
 `Asia-28 % = 100 × Asia-28 cumulative downloader weight / worldwide cumulative downloader weight`.
 
-- **Membership:** Existing project country-code boundary. [Definition source](https://github.com/alpha60-devops/alpha60-results/blob/f965129201651e7767d8ce46ef5a3ed4d70a5d43/resources/h15-v3/h15-v3.generated.json). Codes: `AFG`, `BGD`, `BRN`, `BTN`, `CHN`, `HKG`, `IDN`, `IND`, `IRN`, `JPN`, `KHM`, `KOR`, `LAO`, `LKA`, `MAC`, `MDV`, `MMR`, `MNG`, `MYS`, `NPL`, `PAK`, `PHL`, `PRK`, `SGP`, `THA`, `TLS`, `TWN`, `VNM`.
+- **Membership:** Existing project country-code boundary. [Definition source](https://github.com/alpha60-devops/alpha60-results/blob/f66c1104932af23bbea2963b298285aa0ce4f68a/resources/h15-v3/h15-v3.generated.json). Codes: `AFG`, `BGD`, `BRN`, `BTN`, `CHN`, `HKG`, `IDN`, `IND`, `IRN`, `JPN`, `KHM`, `KOR`, `LAO`, `LKA`, `MAC`, `MDV`, `MMR`, `MNG`, `MYS`, `NPL`, `PAK`, `PHL`, `PRK`, `SGP`, `THA`, `TLS`, `TWN`, `VNM`.
 - **Matching numerator and denominator:** sum `downloaders.size` over the same top-level features in each `*-cumulative-aggregate.geojson.gz`. The worldwide denominator retains all country codes, including unclassified locations. Weekly products, nested by-BTIH features and companion cumulative JSON totals are not added to this denominator.
 - **Published geography:** H3 resolution 5, minimum swarm size 3; hosting and other network classes remain included. A common within-object ITU multiplier cancels in the percentage.
 - **Scope:** every eligible annual media object, without a contributor-identity, production-country or minimum-volume filter. Distinct collection keys, including episodes and episode groups, remain separate objects.

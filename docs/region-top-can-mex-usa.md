@@ -86,7 +86,7 @@ The highest-ranked sample from the 2026 roster is [Musk](https://alpha60-devops.
 
 `CAN + MEX + USA % = 100 × CAN + MEX + USA cumulative downloader weight / worldwide cumulative downloader weight`.
 
-- **Membership:** Canada, Mexico and the United States, using their three ISO-3 country codes. [Definition source](https://github.com/bdekoz/alpha60/blob/92622dc0a39349de0dfb58d40561f6ae832a7a7a/docs/development/20261205_alpha60_results_github_pages_v7.md). Codes: `CAN`, `MEX`, `USA`.
+- **Membership:** Canada, Mexico and the United States, using their three ISO-3 country codes. [Definition source](https://github.com/alpha60-devops/alpha60-results/blob/f66c1104932af23bbea2963b298285aa0ce4f68a/resources/rank-geographic-share.py#L88). Codes: `CAN`, `MEX`, `USA`.
 - **Matching numerator and denominator:** sum `downloaders.size` over the same top-level features in each `*-cumulative-aggregate.geojson.gz`. The worldwide denominator retains all country codes, including unclassified locations. Weekly products, nested by-BTIH features and companion cumulative JSON totals are not added to this denominator.
 - **Published geography:** H3 resolution 5, minimum swarm size 3; hosting and other network classes remain included. A common within-object ITU multiplier cancels in the percentage.
 - **Scope:** every eligible annual media object, without a contributor-identity, production-country or minimum-volume filter. Distinct collection keys, including episodes and episode groups, remain separate objects.

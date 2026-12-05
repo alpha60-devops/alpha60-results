@@ -86,8 +86,9 @@ def region_definitions(root):
             note = 'Existing project country-code boundary.'
         elif key == 'can-mex-usa':
             codes = ['CAN', 'MEX', 'USA']
-            source = {'type': 'approved-user-specification', 'date': '2026-12-05',
-                      'url': 'https://github.com/bdekoz/alpha60/blob/92622dc0a39349de0dfb58d40561f6ae832a7a7a/docs/development/20261205_alpha60_results_github_pages_v7.md'}
+            source = {'type': 'project-region-definition', 'date': '2026-12-05',
+                      'url': 'https://github.com/alpha60-devops/alpha60-results/blob/'
+                             'f66c1104932af23bbea2963b298285aa0ce4f68a/resources/rank-geographic-share.py#L88'}
             note = 'Canada, Mexico and the United States, using their three ISO-3 country codes.'
         else:
             codes = sorted(EUR27)
