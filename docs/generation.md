@@ -134,6 +134,37 @@ Check the generated links and search behavior before publishing the main site.
 For local audit staging, `generate-staged-results-in-github.py --offline` skips
 network synchronization, committing, and pushing.
 
+## Refresh regional rankings
+
+Each regional table ranks media objects by the share of their worldwide
+cumulative downloader weight observed in that region. For CAN + MEX + USA,
+the displayed percentage is 100 times the sum of the downloader weights for
+Canada, Mexico and the United States divided by the worldwide downloader
+weight from the same sample. [Region Top 50](region-top.html) · [Country-code definitions](../data/region-ranking-definitions.json)
+
+Start in an `alpha60-results` checkout with `alpha60` and the annual
+`alpha60-results-2017` through `alpha60-results-2026` repositories alongside
+it. Check out the published annual revisions to include. The generator reads
+the committed collection keys in each `data/txt/year-YYYY-0-media-objects.txt`
+roster. This keeps a superseded audit out of the ranking when its files
+remain in an annual repository. When a key appears in multiple rosters, keep
+the sample with the latest end date. Break ties by latest start date, then
+latest repository year.
+
+```sh
+python3 resources/rank-geographic-share.py --source-root .. --site . --top 50
+python3 ../alpha60/tests/check-region-rankings.py --source-root .. --site .
+```
+
+The first command rebuilds the four tables, their index and the complete
+ranking ledger. The second checks the ledger against the annual Git revisions
+it records. To show a different number of rows from the same calculation,
+render the saved ledger with the desired table length. [Complete ledger](../data/region-rankings.json.gz) · [Generator](../resources/rank-geographic-share.py)
+
+```sh
+python3 resources/rank-geographic-share.py --from-ledger data/region-rankings.json.gz --site . --top 25
+```
+
 ## Keep annual audit pages consistent
 
 `generate-staged-results-in-github.py` normalizes each publication copy with
