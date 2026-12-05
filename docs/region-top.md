@@ -17,7 +17,9 @@ description: "Cumulative downloader geography across the 2017–2026 annual repo
 
 # Region Top 50
 
-Top **50** media objects per region, ranked by the percentage of each object’s cumulative worldwide downloader weight located in that region. The shared inventory covers **646 annual samples** and **644 eligible distinct media objects** from **2017–2026**.
+Top **50** media objects per region, ranked by the percentage of each object’s cumulative worldwide downloader weight located in that region. The shared inventory covers **672 annual samples** and **669 eligible distinct media objects** from **2017–2026**.
+
+The [2026 roster](https://github.com/alpha60-devops/alpha60-results-2026/blob/6a9b04ba0bb78068d96829069a3ed8a50e1dd74d/data/txt/year-2026-0-media-objects.txt) contributes **97 samples**. The latest sample ends on **2026-11-16**.
 
 {% for region in site.data.region_rankings.regions %}
 - [{{ region.label }}](../{{ region.path }})
@@ -29,9 +31,9 @@ Each regional page shows the sample dates and duration, regional percentage, reg
 
 The regions share the same retained sample per collection key and the same worldwide denominator. Full sample windows and media scopes differ, so the percentages describe geographic concentration rather than a comparison of audience sizes. Repeated keys use the latest sample end date, then start date, then repository year.
 
-EUR-27 uses the fixed 27 current EU member-country ISO-3 codes for every sample year. [Membership source](https://european-union.europa.eu/easy-read_en). USA + CAN uses exactly those two country codes. See each table for its complete definition.
+EUR-27 uses the fixed 27 current EU member-country ISO-3 codes for every sample year. [Membership source](https://european-union.europa.eu/easy-read_en). See each regional table for its complete country list.
 
-Calculated **2026-09-25**; rendered **2026-09-25**.
+Calculated **2026-12-05**; rendered **2026-12-05**.
 
 [Complete ranking ledger](../data/region-rankings.json.gz) · [Region definitions](../data/region-ranking-definitions.json) · [Generator and Top N option](../resources/rank-geographic-share.py)
 

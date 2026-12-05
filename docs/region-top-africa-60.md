@@ -19,9 +19,11 @@ description: "Cumulative downloader geography across the 2017–2026 annual repo
 
 [Region Top 50](region-top.html)
 
-Calculated **2026-09-25**; table rendered **2026-09-25**.
+Calculated **2026-12-05**; table rendered **2026-12-05**.
 
-Ranked **644 distinct media objects** from the 2017–2026 annual repositories by their cumulative **Africa-60** downloader share. The top 50 sample windows span **7–189 days**. Weights describe repeated observed swarm participation, not unique people or completed views.
+Ranked **669 distinct media objects** from the 2017–2026 annual repositories by their cumulative **Africa-60** downloader share. The top 50 sample windows span **7–189 days**. Weights describe repeated observed swarm participation, not unique people or completed views.
+
+The highest-ranked sample from the 2026 roster is [Resident Evil](https://alpha60-devops.github.io/alpha60-results-2026/docs/itemized/resident-evil-2026-sample-cache-audit.html) at rank **203**, with a regional share of **5.26%**.
 
 <div class="region-table-scroll" role="region" aria-label="Top 50 media objects by Africa-60 share" tabindex="0" markdown="1">
 
@@ -84,7 +86,7 @@ Ranked **644 distinct media objects** from the 2017–2026 annual repositories b
 
 `Africa-60 % = 100 × Africa-60 cumulative downloader weight / worldwide cumulative downloader weight`.
 
-- **Membership:** Existing project country-code boundary. [Definition source](https://github.com/alpha60-devops/alpha60-results/blob/f66b35be517e49196823dbb893adb41fd6b3a600/resources/h15-v3/h15-v3.generated.json). Codes: `AGO`, `ATF`, `BDI`, `BEN`, `BFA`, `BWA`, `CAF`, `CIV`, `CMR`, `COD`, `COG`, `COM`, `CPV`, `DJI`, `DZA`, `EGY`, `ERI`, `ESH`, `ETH`, `GAB`, `GHA`, `GIN`, `GMB`, `GNB`, `GNQ`, `IOT`, `KEN`, `LBR`, `LBY`, `LSO`, `MAR`, `MDG`, `MLI`, `MOZ`, `MRT`, `MUS`, `MWI`, `MYT`, `NAM`, `NER`, `NGA`, `REU`, `RWA`, `SDN`, `SEN`, `SHN`, `SLE`, `SOM`, `SSD`, `STP`, `SWZ`, `SYC`, `TCD`, `TGO`, `TUN`, `TZA`, `UGA`, `ZAF`, `ZMB`, `ZWE`.
+- **Membership:** Existing project country-code boundary. [Definition source](https://github.com/alpha60-devops/alpha60-results/blob/f965129201651e7767d8ce46ef5a3ed4d70a5d43/resources/h15-v3/h15-v3.generated.json). Codes: `AGO`, `ATF`, `BDI`, `BEN`, `BFA`, `BWA`, `CAF`, `CIV`, `CMR`, `COD`, `COG`, `COM`, `CPV`, `DJI`, `DZA`, `EGY`, `ERI`, `ESH`, `ETH`, `GAB`, `GHA`, `GIN`, `GMB`, `GNB`, `GNQ`, `IOT`, `KEN`, `LBR`, `LBY`, `LSO`, `MAR`, `MDG`, `MLI`, `MOZ`, `MRT`, `MUS`, `MWI`, `MYT`, `NAM`, `NER`, `NGA`, `REU`, `RWA`, `SDN`, `SEN`, `SHN`, `SLE`, `SOM`, `SSD`, `STP`, `SWZ`, `SYC`, `TCD`, `TGO`, `TUN`, `TZA`, `UGA`, `ZAF`, `ZMB`, `ZWE`.
 - **Matching numerator and denominator:** sum `downloaders.size` over the same top-level features in each `*-cumulative-aggregate.geojson.gz`. The worldwide denominator retains all country codes, including unclassified locations. Weekly products, nested by-BTIH features and companion cumulative JSON totals are not added to this denominator.
 - **Published geography:** H3 resolution 5, minimum swarm size 3; hosting and other network classes remain included. A common within-object ITU multiplier cancels in the percentage.
 - **Scope:** every eligible annual media object, without a contributor-identity, production-country or minimum-volume filter. Distinct collection keys, including episodes and episode groups, remain separate objects.
@@ -93,25 +95,26 @@ Ranked **644 distinct media objects** from the 2017–2026 annual repositories b
 
 ## Coverage and repeated keys
 
-**646 annual samples**, **644 retained media objects**, **0** retained objects excluded for zero worldwide downloader weight. Cumulative JSON, aggregate GeoJSON and audit inventories match. For a repeated key, retain the latest end date, then latest start date, then repository year. Samples are not pooled.
+**672 annual samples**, **669 retained media objects**, **0** retained objects excluded for zero worldwide downloader weight. Each entry on the annual rosters has cumulative JSON, aggregate GeoJSON and an itemized audit. For a repeated key, retain the latest end date, then latest start date, then repository year. Samples are not pooled.
 
 - `acolyte-107`: retain 2026 (2026-05-04 to 2026-08-25); supersede 2024 (2026-05-04 to 2026-07-26).
 - `andor-112`: retain 2025 (2025-04-23 to 2025-08-12); supersede 2022 (2022-11-23 to 2023-03-07).
+- `invincible-301`: retain 2026 (2026-03-18 to 2026-06-30); supersede 2025 (2025-02-06 to 2025-05-21).
 
 <div class="region-table-scroll" role="region" aria-label="Annual source coverage" tabindex="0" markdown="1">
 
 | Repository year | Annual samples | Pinned source revision |
 | --- | ---: | --- |
-| 2017 | 44 | [a80b702633](https://github.com/alpha60-devops/alpha60-results-2017/tree/a80b702633a86f58310c34f7aa67a196c381d7c8) |
-| 2018 | 49 | [21b1d77fd7](https://github.com/alpha60-devops/alpha60-results-2018/tree/21b1d77fd7367f5ef6df7d4088632c0b837063a2) |
-| 2019 | 53 | [350a8fa8dd](https://github.com/alpha60-devops/alpha60-results-2019/tree/350a8fa8dd688b8853aff54af46cdc7da2af003b) |
-| 2020 | 52 | [8045ba9fc6](https://github.com/alpha60-devops/alpha60-results-2020/tree/8045ba9fc6f91e4af4ca0b3cee43a183656e116a) |
-| 2021 | 83 | [95af5fee97](https://github.com/alpha60-devops/alpha60-results-2021/tree/95af5fee975b04b25bad7f03aa5e1d571a939437) |
-| 2022 | 69 | [56d118e937](https://github.com/alpha60-devops/alpha60-results-2022/tree/56d118e937e9845c9fdf079af416f1436ff677ad) |
-| 2023 | 71 | [188eac9b11](https://github.com/alpha60-devops/alpha60-results-2023/tree/188eac9b11645cc48caa174c7785c554bf972402) |
-| 2024 | 69 | [92a3c99741](https://github.com/alpha60-devops/alpha60-results-2024/tree/92a3c99741588412cbc26644d1e3879b1d97740f) |
-| 2025 | 85 | [3f07b93850](https://github.com/alpha60-devops/alpha60-results-2025/tree/3f07b93850efbd8bd77d9bdf020ec04401bf4ac5) |
-| 2026 | 71 | [834a62f1dd](https://github.com/alpha60-devops/alpha60-results-2026/tree/834a62f1dda3071906190c64caef241282d90bff) |
+| 2017 | [44](https://github.com/alpha60-devops/alpha60-results-2017/blob/a80b702633a86f58310c34f7aa67a196c381d7c8/data/txt/year-2017-0-media-objects.txt) | [a80b702633](https://github.com/alpha60-devops/alpha60-results-2017/tree/a80b702633a86f58310c34f7aa67a196c381d7c8) |
+| 2018 | [49](https://github.com/alpha60-devops/alpha60-results-2018/blob/21b1d77fd7367f5ef6df7d4088632c0b837063a2/data/txt/year-2018-0-media-objects.txt) | [21b1d77fd7](https://github.com/alpha60-devops/alpha60-results-2018/tree/21b1d77fd7367f5ef6df7d4088632c0b837063a2) |
+| 2019 | [53](https://github.com/alpha60-devops/alpha60-results-2019/blob/350a8fa8dd688b8853aff54af46cdc7da2af003b/data/txt/year-2019-0-media-objects.txt) | [350a8fa8dd](https://github.com/alpha60-devops/alpha60-results-2019/tree/350a8fa8dd688b8853aff54af46cdc7da2af003b) |
+| 2020 | [52](https://github.com/alpha60-devops/alpha60-results-2020/blob/8045ba9fc6f91e4af4ca0b3cee43a183656e116a/data/txt/year-2020-0-media-objects.txt) | [8045ba9fc6](https://github.com/alpha60-devops/alpha60-results-2020/tree/8045ba9fc6f91e4af4ca0b3cee43a183656e116a) |
+| 2021 | [83](https://github.com/alpha60-devops/alpha60-results-2021/blob/95af5fee975b04b25bad7f03aa5e1d571a939437/data/txt/year-2021-0-media-objects.txt) | [95af5fee97](https://github.com/alpha60-devops/alpha60-results-2021/tree/95af5fee975b04b25bad7f03aa5e1d571a939437) |
+| 2022 | [69](https://github.com/alpha60-devops/alpha60-results-2022/blob/56d118e937e9845c9fdf079af416f1436ff677ad/data/txt/year-2022-0-media-objects.txt) | [56d118e937](https://github.com/alpha60-devops/alpha60-results-2022/tree/56d118e937e9845c9fdf079af416f1436ff677ad) |
+| 2023 | [71](https://github.com/alpha60-devops/alpha60-results-2023/blob/188eac9b11645cc48caa174c7785c554bf972402/data/txt/year-2023-0-media-objects.txt) | [188eac9b11](https://github.com/alpha60-devops/alpha60-results-2023/tree/188eac9b11645cc48caa174c7785c554bf972402) |
+| 2024 | [69](https://github.com/alpha60-devops/alpha60-results-2024/blob/92a3c99741588412cbc26644d1e3879b1d97740f/data/txt/year-2024-0-media-objects.txt) | [92a3c99741](https://github.com/alpha60-devops/alpha60-results-2024/tree/92a3c99741588412cbc26644d1e3879b1d97740f) |
+| 2025 | [85](https://github.com/alpha60-devops/alpha60-results-2025/blob/3f07b93850efbd8bd77d9bdf020ec04401bf4ac5/data/txt/year-2025-0-media-objects.txt) | [3f07b93850](https://github.com/alpha60-devops/alpha60-results-2025/tree/3f07b93850efbd8bd77d9bdf020ec04401bf4ac5) |
+| 2026 | [97](https://github.com/alpha60-devops/alpha60-results-2026/blob/6a9b04ba0bb78068d96829069a3ed8a50e1dd74d/data/txt/year-2026-0-media-objects.txt) | [6a9b04ba0b](https://github.com/alpha60-devops/alpha60-results-2026/tree/6a9b04ba0bb78068d96829069a3ed8a50e1dd74d) |
 
 </div>
 
