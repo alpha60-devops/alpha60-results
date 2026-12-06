@@ -9,7 +9,7 @@ main code { overflow-wrap:anywhere; }
 .vendor-chart img { width:100%; min-width:1280px; max-width:none; height:auto; }
 </style>
 
-*Computed: 2026-10-08. Candidate service evidence and corporate affiliation are separate.*
+*Computed 2026-12-06 from alpha60-swarm-metadata revision `8db7cb5a46da`.*
 
 ## 1. Introduction and Scope
 
@@ -17,11 +17,13 @@ main code { overflow-wrap:anywhere; }
 
 **OTT** means **over-the-top**, a broadcasting term for internet delivery beyond traditional broadcast, cable and satellite channels. [IAB Tech Lab explains its origins](https://iabtechlab.com/ott-vs-ctv-whats-in-a-name/). Here, an **OTT vendor** is a streaming service or service family, such as Netflix, Disney+, HBO Max or Paramount+. This report groups Alpha60 media objects by recorded distribution evidence; the [crosswalk below](#21-normalization-crosswalk) lists the twelve reviewed vendors.
 
-The ten annual inventories contain **652 annual rows** and **650 distinct collection keys**. **500 objects** match at least one approved candidate rule, producing **577 non-exclusive object-vendor assignments** across **11 vendors**. **150 objects** have no approved signal; **0 keys** lack canonical metadata. **73 objects** have multiple candidate vendors.
+The ten annual inventories contain **672 annual rows** and **669 distinct collection keys**. **501 objects (74.9%)** match at least one approved candidate rule, producing **578 non-exclusive object-vendor assignments** across **11 vendors**. **73 objects** have multiple candidate vendors. **168 objects** have no approved signal. **0 keys** lack canonical metadata.
 
 ## 2. Scope and method
 
-Population: pinned 2017–2026 annual measurement inventories, joined by collection key to **685 canonical records**. Cohort years describe sampling, not release years. Each vendor counts each key once across the period; annual rows retain repeat observations. [Inputs and source hashes](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/build-receipt.json) make the freeze reproducible.
+The cohort consists of the collection keys in the 2017–2026 annual inventories. The years identify sampling cohorts. The metadata catalog contains **712 canonical records**. Each vendor counts an object once across the period, even when it appears in several years. [Cohort inputs](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/current-inputs.json) and [source revisions and hashes](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/build-receipt.json).
+
+The ownership crosswalk traces the [relationships among Paramount, Skydance, HBO and Miramax](#paramount-skydance-hbo-and-miramax).
 
 Exact canonical distribution tags provide direct platform evidence. The approved Disney content-hub and HBO network-origin supplements retain separate evidence types. All assignments are candidates: they establish neither current availability nor territory, window or exclusivity. Corporate ownership never creates a service assignment.
 
@@ -48,7 +50,27 @@ The twelve approved direct rows are unchanged. The dated ownership column is add
 
 </div>
 
-[The SEC closing filing](https://www.sec.gov/Archives/edgar/data/2041610/000110465926113913/tm2626659d7_ex99-2.htm) establishes WBD’s acquisition and the parent’s legal-name continuity. [HBO’s own update](https://help.hbomax.com/me-en/Answer/Detail/000002825) keeps HBO Max and Paramount+ separate and reports no immediate changes to their apps or subscriptions. The FAQ is the Montenegro English edition.
+#### Paramount, Skydance, HBO and Miramax
+
+Paramount Global and Skydance Media came under Paramount Skydance Corporation on August 7, 2025. On October 6, 2026, that parent acquired Warner Bros. Discovery and changed its name to Skydance Corporation. HBO and HBO Max joined the group through Warner Bros. Discovery. [SEC closing filing](https://www.sec.gov/Archives/edgar/data/2041610/000110465926113913/tm2626659d7_ex99-2.htm).
+
+In November, Paramount+ confirmed that HBO Max and Paramount+ continued to operate as separate services. Skydance announced plans to offer them as a bundle in early 2027. [Skydance quarterly filing](https://www.sec.gov/Archives/edgar/data/2041610/000204161026000067/skyd-20260930.htm), [shareholder letter](https://www.sec.gov/Archives/edgar/data/2041610/000204161026000062/ex99_q326.htm) and [Paramount+ service update](https://www.paramountplus.com/sneak-peak/whats-happening-to-paramount-plus/).
+
+<div class="vendor-table" role="region" aria-label="Paramount, Skydance, HBO and Miramax crosswalk" tabindex="0" markdown="1">
+
+| Entity | Relationship to Skydance | Evidence in the annual cohorts |
+| --- | --- | --- |
+| Paramount+ | Streaming service on the Paramount side | 22 candidate objects with a Paramount+ or historical CBS All Access tag |
+| HBO / HBO Max | Network and streaming service on the Warner Bros. Discovery side | 77 HBO Max candidates from direct service tags or the reviewed HBO network-origin rule |
+| Miramax | Paramount holds a 49% interest. beIN Media Group holds 51%. | Miramax production tags on 1 distinct cohort object |
+
+</div>
+
+**99 distinct objects** qualify for Paramount+ or HBO Max. **0** qualify for both. Each service requires its own title evidence. [Collection keys by service and Miramax credit](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/paramount-hbo-miramax.json).
+
+The Miramax stake dates to April 3, 2020, when ViacomCBS, later Paramount Global, completed the purchase. Paramount Pictures also secured library distribution rights in that deal. [Closing announcement](https://ir.paramount.com/news-releases/news-release-details/viacomcbs-and-bein-media-group-complete-miramax-transaction/) and [Miramax on beIN’s majority ownership](https://www.miramax.com/profiles/nasser-al-khelaifi/).
+
+*Mother/Android* (2021 cohort) carries the `miramax` production tag. The Miramax credit counts toward the minority-interest total. Its direct service tags are `hulu united states` and `netflix international`. The Hulu tag also qualifies it for the Disney+ hub rule. [Title evidence](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/objects.json).
 
 `cbs all access` remains the historical Paramount+ alias; `max` remains an HBO Max alias. Pluto TV has a separate service registry record and no added candidate rule. Generic studio/network tags such as `paramount`, `cbs`, `showtime` and Warner Bros. stay outside the direct service crosswalk.
 
@@ -201,7 +223,7 @@ Part 2 company credit.
 confirmed Season 4 pickup and Part 2 platform relationship each provide a
 qualifying U.S. branch. Shondaland adds series-level U.S. production evidence;
 the precise Part 2 legal-entity credit and the CVD Productions tag remain open
-at the more specific company-credit level. The [OTT vendor run](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/objects.csv)
+at the more specific company-credit level. The [OTT vendor run](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/objects.csv)
 separately lists this object as a direct Netflix candidate. That catalog
 candidate is not the basis for inventing a Netflix Studios production credit.
 
@@ -223,8 +245,8 @@ candidate is not the basis for inventing a Netflix Studios production credit.
 | 2023 | 71 | 57 | 64 | 7 | 14 | 0 | 80.3% |
 | 2024 | 69 | 53 | 61 | 8 | 16 | 0 | 76.8% |
 | 2025 | 85 | 61 | 69 | 8 | 24 | 0 | 71.8% |
-| 2026 | 77 | 51 | 60 | 8 | 26 | 0 | 66.2% |
-| Distinct | 650 | 500 | 577 | 73 | 150 | 0 | 76.9% |
+| 2026 | 97 | 53 | 62 | 8 | 44 | 0 | 54.6% |
+| Distinct | 669 | 501 | 578 | 73 | 168 | 0 | 74.9% |
 
 </div>
 
@@ -234,13 +256,13 @@ candidate is not the basis for inventing a Netflix Studios production credit.
 
 | Vendor | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 | Distinct total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Amazon Prime Video | 11 | 8 | 6 | 8 | 3 | 10 | 11 | 7 | 8 | 7 | 79 |
+| Amazon Prime Video | 11 | 8 | 6 | 8 | 3 | 10 | 11 | 7 | 8 | 8 | 79 |
 | Apple TV | 0 | 0 | 0 | 0 | 6 | 3 | 8 | 7 | 10 | 8 | 42 |
 | Crunchyroll | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | Disney+ | 10 | 8 | 7 | 12 | 18 | 19 | 20 | 17 | 18 | 15 | 142 |
 | HBO Max | 6 | 7 | 10 | 8 | 4 | 11 | 8 | 7 | 9 | 7 | 77 |
 | Hulu | 4 | 4 | 4 | 4 | 5 | 5 | 7 | 8 | 8 | 8 | 57 |
-| Netflix | 14 | 18 | 14 | 17 | 20 | 15 | 9 | 12 | 15 | 14 | 148 |
+| Netflix | 14 | 18 | 14 | 17 | 20 | 15 | 9 | 12 | 15 | 15 | 149 |
 | Paramount+ | 7 | 6 | 5 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 22 |
 | Peacock | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 3 | 0 | 0 | 4 |
 | Viu | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
@@ -252,25 +274,32 @@ candidate is not the basis for inventing a Netflix Studios production credit.
 
 <div class="vendor-chart" role="region" aria-label="OTT assignments bar chart, scroll horizontally on small screens" tabindex="0" markdown="1">
 
-![577 non-exclusive object-vendor assignments. Netflix: 148; Disney+: 142; Amazon Prime Video: 79; HBO Max: 77; Hulu: 57; Apple TV: 42; Paramount+: 22; Peacock: 4; YouTube: 4; Crunchyroll: 1; Viu: 1](20261008_ott_vendors-assignments.svg)
+![578 non-exclusive object-vendor assignments. Netflix (149), Disney+ (142), Amazon Prime Video (79), HBO Max (77), Hulu (57), Apple TV (42), Paramount+ (22), Peacock (4), YouTube (4), Crunchyroll (1), Viu (1).](20261206_ott_vendors-assignments.svg)
 
 </div>
 
-Native Izzi horizontal bars use object-vendor assignments. [Chart values](20261008_ott_vendors-assignments.bar-graph.json) and the table above provide the exact counts.
+Native Izzi horizontal bars use object-vendor assignments. [Chart values](20261206_ott_vendors-assignments.bar-graph.json) and the table above provide the exact counts.
 
 ### 3.4 Changes since September
 
 <div class="vendor-table" role="region" aria-label="Change attribution" tabindex="0" markdown="1">
 
-| Computation | Objects | Matched | Assignments | Missing |
+| Computation | Objects | Matched | Assignments | Missing metadata |
 | --- | --- | --- | --- | --- |
-| September frozen baseline | 644 | 499 | 576 | 1 |
-| Current metadata on September inventories | 644 | 500 | 577 | 0 |
-| Current metadata and inventories | 650 | 500 | 577 | 0 |
+| September 2026 snapshot | 644 | 499 | 576 | 1 |
+| [2026-10-08 snapshot](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/summary.json) | 650 | 500 | 577 | 0 |
+| Current metadata on the previous inventory keys | 650 | 500 | 577 | 1 |
+| 2026-12-06 metadata and inventories | 669 | 501 | 578 | 0 |
 
 </div>
 
-The same rules reproduce September’s 499 matches and 576 assignments exactly. [Every changed object](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/differences.json) records its cause. Rule changes and ownership-only membership changes are both **zero**. Metadata changes are evaluated first, then inventory changes, so their effects are not counted twice.
+The additional distinct assignment since the 2026-10-08 snapshot is `stranger-things-tales-from-85-02` for Netflix.
+
+For 2026, the inventory adds `invincible-301` (Amazon Prime Video). The distinct vendor counts already include this object from 2025.
+
+The previous inventory uses `president-curtis-01`. The current metadata and inventory use `president-curtis-101` for the same object.
+
+The comparison applies the current metadata to the previous keys before measuring the inventory changes. [Changes by collection key](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/differences.json) and [comparison totals](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/change-attribution.json).
 
 ## 4. Per-vendor candidate slices
 
@@ -294,7 +323,7 @@ The same rules reproduce September’s 499 matches and 576 assignments exactly. 
 
 - **2025 (8):** `ballard-01`, `fallout-2024-201`, `gen-v-201`, `gen-v-206`, `invincible-301`, `reacher-301`, `reacher-307`, `summer-i-turned-pretty-311`
 
-- **2026 (7):** `bluff`, `boys-501`, `fallout-2024-206`, `invincible-401`, `legend-of-vox-machina-410`, `man-on-the-run`, `reacher-401`
+- **2026 (8):** `bluff`, `boys-501`, `fallout-2024-206`, `invincible-301`, `invincible-401`, `legend-of-vox-machina-410`, `man-on-the-run`, `reacher-401`
 
 </details>
 
@@ -418,7 +447,7 @@ The same rules reproduce September’s 499 matches and 576 assignments exactly. 
 
 </details>
 
-<details markdown="1"><summary><strong>Netflix — 148</strong></summary>
+<details markdown="1"><summary><strong>Netflix — 149</strong></summary>
 
 - **2017 (14):** `el-chapo-02`, `house-of-cards-05`, `into-the-badlands-203`, `narcos-03`, `sense8-02.1`, `stranger-things-02`, `twin-peaks-310`, `twin-peaks-317`, `walking-dead-709`, `walking-dead-710`, `walking-dead-713`, `walking-dead-716`, `walking-dead-801`, `walking-dead-807`
 
@@ -438,7 +467,7 @@ The same rules reproduce September’s 499 matches and 576 assignments exactly. 
 
 - **2025 (15):** `american-primeval`, `death-by-lightning`, `frankenstein-2025`, `long-story-short-01`, `love-death-robots-04`, `night-agent-02`, `nouvelle-vague`, `sean-combs-the-reckoning`, `squid-game-03`, `stranger-things-05.1`, `stranger-things-05.2`, `wednesday-02.1`, `wednesday-02.2`, `witcher-04`, `zero-day-01`
 
-- **2026 (14):** `avatar-the-last-airbender-2024-02`, `beef-02`, `bridgerton-04.1`, `bridgerton-04.2`, `dang-01`, `dinosaurs-01`, `enola-holmes-3`, `his-and-hers-2026-01`, `mating-season-01`, `my-brilliant-career-2026-01`, `night-agent-03`, `one-piece-2023-02`, `stranger-things-05.3`, `stranger-things-tales-from-85-01`
+- **2026 (15):** `avatar-the-last-airbender-2024-02`, `beef-02`, `bridgerton-04.1`, `bridgerton-04.2`, `dang-01`, `dinosaurs-01`, `enola-holmes-3`, `his-and-hers-2026-01`, `mating-season-01`, `my-brilliant-career-2026-01`, `night-agent-03`, `one-piece-2023-02`, `stranger-things-05.3`, `stranger-things-tales-from-85-01`, `stranger-things-tales-from-85-02`
 
 </details>
 
@@ -626,7 +655,7 @@ These are retained non-exclusive matches. The same key contributes once to each 
 
 No corporate-family tag is promoted to OTT availability. The complete unmatched ledger follows; conditional failures and their evidence are also downloadable. Missing metadata and absence of a candidate signal are separate dispositions.
 
-**Legacy-tag coverage gap:** 16 cohort objects lack both production and distribution tags. They remain in the population and the [coverage-gap ledger](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/tag-coverage-gaps.json). Crew Girl has confirmed Netflix commissioner/platform relationships in structured metadata, but this report’s frozen exact-tag rules do not read those relationships. Its unmatched row therefore does not deny Netflix availability or undo its USA Production/AAM qualification. Extending this report to structured relationships requires a separately versioned membership rule.
+**34 cohort objects lack both production and distribution tags**, compared with 16 in the 2026-10-08 snapshot. All count toward the cohort total. Crew Girl, for example, has confirmed Netflix commissioner and platform credits in structured metadata. Its legacy tag fields are empty, so the exact-tag rules leave its vendor assignment open. [Coverage-gap ledger](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/tag-coverage-gaps.json).
 
 <div class="vendor-table" role="region" aria-label="Unmatched objects" tabindex="0" markdown="1">
 
@@ -639,17 +668,21 @@ No corporate-family tag is promoted to OTT availability. The complete unmatched 
 | `american-fiction` | no-approved-signal | orion pictures, through, amazon mgm studios |
 | `american-revolution-2025` | no-approved-signal | pbs |
 | `anora` | no-approved-signal | neon united states and canada, focus features international |
+| `apothecary-diaries-03.1` | no-approved-signal; missing legacy tags | None |
 | `apprentice-2024` | no-approved-signal | mongrel media canada, studiocanal ireland, nordisk film denmark, rich spirit, briarcliff entertainment united states |
+| `avatar-seven-havens-01` | no-approved-signal; missing legacy tags | None |
 | `avatar-the-way-of-water` | no-approved-signal | 20th century studios |
 | `bachelors-23-and-01` | no-approved-signal | abc |
 | `backrooms-2026` | no-approved-signal | a24 |
 | `barbie` | no-approved-signal | warner bros pictures |
+| `bass-x-machina-01` | no-approved-signal; missing legacy tags | None |
 | `beacon-23-101` | no-approved-signal | mgm |
 | `beacon-23-108` | no-approved-signal | mgm |
 | `beastars-03.2` | no-approved-signal; missing legacy tags | None |
 | `beatles-anthology` | no-approved-signal | abc, united states |
 | `big-bang-theory-1223` | no-approved-signal | cbs |
 | `black-bag-2025` | no-approved-signal | focus features united states, universal pictures international |
+| `black-clover-02` | no-approved-signal; missing legacy tags | None |
 | `black-mirror-06` | no-approved-signal | channel 4 |
 | `black-monday-106` | no-approved-signal | showtime |
 | `black-monday-110` | no-approved-signal | showtime |
@@ -657,6 +690,7 @@ No corporate-family tag is promoted to OTT availability. The complete unmatched 
 | `blade-runner-2049` | no-approved-signal | warner bros pictures united states and canada, sony pictures releasing international international |
 | `blink-twice` | no-approved-signal | amazon mgm studios united states, warner bros pictures international |
 | `bliss` | no-approved-signal | amazon studios |
+| `blue-box-201` | no-approved-signal; missing legacy tags | None |
 | `borats-american-lockdown` | no-approved-signal; missing legacy tags | None |
 | `boy-and-the-heron` | no-approved-signal | toho |
 | `brothers-01` | no-approved-signal; missing legacy tags | None |
@@ -668,6 +702,7 @@ No corporate-family tag is promoted to OTT availability. The complete unmatched 
 | `coyote-vs-acme` | no-approved-signal; missing legacy tags | None |
 | `crew-girl-01` | no-approved-signal; missing legacy tags | None |
 | `curse-01` | no-approved-signal | showtime |
+| `cyberpunk-edgerunners-02` | no-approved-signal; missing legacy tags | None |
 | `dan-da-dan-210` | no-approved-signal | mbs, tbs |
 | `dark-winds-301` | no-approved-signal | amc |
 | `dark-winds-401` | no-approved-signal | amc |
@@ -675,6 +710,7 @@ No corporate-family tag is promoted to OTT availability. The complete unmatched 
 | `demon-slayer-kimetsu-no-yaiba-the-movie-infinity-castle` | no-approved-signal | aniplex toho japan, crunchyroll through sony pictures releasing worldwide |
 | `demon-slayer-kimetsu-no-yaiba-the-movie-mugen-train` | no-approved-signal | aniplex, toho |
 | `detective-chinatown-3` | no-approved-signal | wanda pictures, warner bros pictures |
+| `diplomat-04` | no-approved-signal; missing legacy tags | None |
 | `doctor-who-1101` | no-approved-signal | bbc studios, bbc one |
 | `doctor-who-1105` | no-approved-signal | bbc studios, bbc one |
 | `doctor-who-1200` | no-approved-signal | bbc studios, bbc one |
@@ -687,8 +723,10 @@ No corporate-family tag is promoted to OTT availability. The complete unmatched 
 | `everything-everywhere-all-at-once` | no-approved-signal | a24 |
 | `expanse-601` | no-approved-signal | syfy |
 | `expanse-606` | no-approved-signal | syfy |
+| `fall-of-el-mayo-01` | no-approved-signal; missing legacy tags | None |
 | `ferhat-ile-sirin` | no-approved-signal; missing legacy tags | None |
 | `furious-2025` | no-approved-signal | edko films hong kong, lionsgate films international |
+| `get-jiro-106` | no-approved-signal; missing legacy tags | None |
 | `ghost-in-the-shell-2026-01` | no-approved-signal | fns, kansai tv, fuji tv, channel neco, kry, animax |
 | `goat-2026` | no-approved-signal | sony pictures releasing |
 | `godzilla-minus-one` | no-approved-signal | toho |
@@ -697,22 +735,27 @@ No corporate-family tag is promoted to OTT availability. The complete unmatched 
 | `good-fight-510` | no-approved-signal | paramount |
 | `harley-quinn-301` | no-approved-signal | dc universe |
 | `highest-2-lowest` | no-approved-signal | a24, apple original films |
+| `hopeu-2026` | no-approved-signal; missing legacy tags | None |
 | `human-flow` | no-approved-signal | nfp marketing distribution germany, lionsgate, international |
 | `i-am-the-night-103` | no-approved-signal | tnt |
 | `i-am-the-night-106` | no-approved-signal | tnt |
 | `industry-401` | no-approved-signal | bbc uk, hbo us |
 | `intergalactic-01` | no-approved-signal | sky one |
 | `invite-2026` | no-approved-signal | a24 |
+| `kill-jackie-01` | no-approved-signal; missing legacy tags | None |
 | `kimi` | no-approved-signal | warner bros pictures |
 | `king-of-the-hill-14` | no-approved-signal | fox |
 | `kingdom-of-the-planet-of-the-apes` | no-approved-signal | 20th century studios |
 | `kung-fu-113` | no-approved-signal | the cw |
+| `kung-fu-soccer-2026` | no-approved-signal; missing legacy tags | None |
 | `lazarus-101` | no-approved-signal | tv tokyo jp, adult swim us |
 | `lazarus-108` | no-approved-signal | tv tokyo jp, adult swim us |
 | `lazarus-111` | no-approved-signal | tv tokyo jp, adult swim us |
 | `legend-of-aang-the-last-airbender` | no-approved-signal | paramount |
 | `legend-of-galactic-heroes-die-neue-these` | no-approved-signal | family gekijo, tokyo mx, mbs, bs11 |
 | `lego-star-wars-the-mandalorian-2026` | no-approved-signal; missing legacy tags | None |
+| `lowdown-201` | no-approved-signal; missing legacy tags | None |
+| `lupin-04` | no-approved-signal; missing legacy tags | None |
 | `magic-mikes-last-dance` | no-approved-signal | warner bros pictures |
 | `matrix-resurrections` | no-approved-signal | warner bros pictures |
 | `mickey-17` | no-approved-signal | warner bros pictures |
@@ -720,6 +763,7 @@ No corporate-family tag is promoted to OTT availability. The complete unmatched 
 | `money-heist-05.1` | no-approved-signal | antena 3 |
 | `money-heist-05.2` | no-approved-signal | antena 3 |
 | `monsieur-spade-01` | no-approved-signal | amc, us, canal, france |
+| `musk-2026` | no-approved-signal; missing legacy tags | None |
 | `neagley-01` | no-approved-signal; missing legacy tags | None |
 | `no-more-bets` | no-approved-signal | None |
 | `no-sudden-move` | no-approved-signal | warner bros pictures |
@@ -737,7 +781,7 @@ No corporate-family tag is promoted to OTT availability. The complete unmatched 
 | `permanent-record` | no-approved-signal; missing legacy tags | None |
 | `polite-society` | no-approved-signal | universal pictures |
 | `predator-badlands` | no-approved-signal | 20th century studios |
-| `president-curtis-01` | no-approved-signal | adult swim |
+| `president-curtis-101` | no-approved-signal | adult swim |
 | `prisoners-of-the-ghostland` | no-approved-signal | elysian film group, rlje films |
 | `project-hail-mary` | no-approved-signal | amazon mgm studios united states and canada, sony pictures releasing international international |
 | `queen-of-the-south-301` | no-approved-signal | usa network |
@@ -747,6 +791,7 @@ No corporate-family tag is promoted to OTT availability. The complete unmatched 
 | `queen-of-the-south-413` | no-approved-signal | usa network |
 | `queen-of-the-south-510` | no-approved-signal | usa network |
 | `renaissance` | no-approved-signal | pathe distribution |
+| `resident-evil-2026` | no-approved-signal; missing legacy tags | None |
 | `rick-and-morty-901` | no-approved-signal | adult swim |
 | `road-house-2024` | no-approved-signal | amazon mgm studios |
 | `screeners` | no-approved-signal; missing legacy tags | None |
@@ -758,6 +803,7 @@ No corporate-family tag is promoted to OTT availability. The complete unmatched 
 | `songbird` | no-approved-signal | stxfilms |
 | `south-park-27` | no-approved-signal | comedy central, paramount |
 | `special-ops-lioness-201` | no-approved-signal | paramount |
+| `spider-man-brand-new-day` | no-approved-signal; missing legacy tags | None |
 | `spider-noir-01` | no-approved-signal | mgm |
 | `stormy-daniels-2017` | no-approved-signal; missing legacy tags | None |
 | `suicide-squad-2021` | no-approved-signal | warner bros pictures |
@@ -768,6 +814,7 @@ No corporate-family tag is promoted to OTT availability. The complete unmatched 
 | `tomorrow-war` | no-approved-signal | amazon studios |
 | `ultra-city-smiths-106` | no-approved-signal; missing legacy tags | None |
 | `vanguard` | no-approved-signal | golden screen cinemas |
+| `visionquest-101` | no-approved-signal; missing legacy tags | None |
 | `walking-dead-1124` | no-approved-signal | amc |
 | `warrior-310` | no-approved-signal | cinemax |
 | `we-are-lady-parts-02` | no-approved-signal | channel 4 |
@@ -787,17 +834,17 @@ No corporate-family tag is promoted to OTT availability. The complete unmatched 
 
 ## 7. Review status and remaining gates
 
-*Updated: 2026-10-08 — see [USA Production Company criteria and the Crew Girl crosswalk](#24-what-counts-as-a-usa-production-company). Vendor counts and inventories now reflect the October 8, 2026 computation. The [September 2026 snapshot](20260915_metadata_v7.3_ott_vendors.html) remains available for comparison.*
+*Vendor counts and inventories were refreshed on 2026-12-06. See the [USA Production Company criteria](#24-what-counts-as-a-usa-production-company) and the [September 2026 snapshot](20260915_metadata_v7.3_ott_vendors.html).*
 
 *Status: the Wikipedia [Streaming platforms](https://en.wikipedia.org/wiki/Over-the-top_media_service#Streaming_platforms) list, the section 2.1 normalization crosswalk, the section 2.2 Disney+ content-hub expansion including the FX Networks family, and the section 2.3 HBO network-brand expansion were approved by human review on 2026-09-13; platform membership remains candidate-only, and no canonical metadata is changed by this document.*
 
 ### 7.1 Ownership review and remaining evidence gaps
 
-The expanded asset review covers **67 exact field/tag pairs** across **190 canonical objects**, including objects outside the annual cohorts. Every candidate has an explicit disposition in the [tag review](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/affiliation-tags.json) and [object audit](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/affiliation-audit.json). Generic tags identify brand families where supported; this is not a complete legal-operator register. Unknown historical periods remain unknown.
+The expanded asset review covers **67 exact field/tag pairs** across **190 canonical objects**, including objects outside the annual cohorts. Every candidate has an explicit disposition in the [tag review](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/affiliation-tags.json) and [object audit](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/affiliation-audit.json). Generic tags identify brand families where supported; this is not a complete legal-operator register. Unknown historical periods remain unknown.
 
 <div class="vendor-table" role="region" aria-label="Separate corporate affiliation measures" tabindex="0" markdown="1">
 
-| Current Skydance affiliation measure | Distinct cohort objects |
+| Skydance affiliation measure on 2026-12-06 | Distinct cohort objects |
 | --- | --- |
 | service backed | 44 |
 | studio or network backed | 169 |
@@ -806,7 +853,7 @@ The expanded asset review covers **67 exact field/tag pairs** across **190 canon
 
 </div>
 
-The nonpartial union deduplicates service-backed and studio/network-backed evidence. It is a corporate-affiliation measure, not a streaming slice or a full-control claim. Partial interests are reported separately. Miramax retains Paramount’s 49% interest and beIN’s 51%; SkyShowtime remains a joint venture with Comcast, with its share unspecified by the cited current source.
+The nonpartial union counts a key once across service and studio or network evidence. The partial-interest row covers minority stakes and joint ventures. See the [Paramount, Skydance, HBO and Miramax crosswalk](#paramount-skydance-hbo-and-miramax). SkyShowtime is a joint venture with Comcast.
 
 The Japanese `tbs` tag on DAN DA DAN is excluded from U.S. TBS affiliation. Regional or discontinued entities, ambiguous tags, and incomplete subsidiary histories remain unresolved below. They neither gain a parent annotation nor a streaming assignment.
 
@@ -836,11 +883,11 @@ All3Media International is excluded following the [May 16, 2024 divestiture](htt
 
 </div>
 
-The affiliation audit provides two queries for each affected object: its actual sample-start date when recorded, and 2026-10-08. Missing sample dates are explicit. Ownership periods are start-inclusive and end-exclusive; an evidence-start date is not a claim that the entity was acquired on that date. Original production/distribution tags are unchanged.
+The affiliation audit applies the metadata registry dated 2026-10-08 to two dates for each object, its sample start when known and 2026-12-06. Each ownership period includes its start date and excludes its end date.
 
 ## 8. Data and references
 
-[Objects CSV](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/objects.csv), [objects and rule evidence JSON](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/objects.json), [overlaps](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/overlaps.json), [unmatched](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/unmatched.json), [tables](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/tables.json), [executable crosswalk](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/crosswalk.json), [dated organization registry](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/organizations.json), [parent unions](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/parent-unions.json), [build receipt](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/build-receipt.json), and [validation receipt](../data/mellon-7.8/ott-vendors/runs/20261008-ott-vendors-v1/validation.json).
+[Objects CSV](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/objects.csv), [objects and rule evidence JSON](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/objects.json), [overlaps](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/overlaps.json), [unmatched](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/unmatched.json), [tables](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/tables.json), [executable crosswalk](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/crosswalk.json), [dated organization registry](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/organizations.json), [parent unions](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/parent-unions.json), [build receipt](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/build-receipt.json), and [validation receipt](../data/mellon-7.8/ott-vendors/runs/20261206-ott-vendors-v1/validation.json).
 
 - [Official October 6 closing announcement](https://ir.paramount.com/news-releases/news-release-details/paramount-completes-acquisition-warner-bros-discovery-creating).
 

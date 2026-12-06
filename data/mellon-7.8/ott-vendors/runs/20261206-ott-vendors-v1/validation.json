@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "run_id": "20261206-ott-vendors-v1",
+  "checks": [
+    "independent exact-rule evaluation",
+    "previous published baseline reproduced",
+    "cohort/key reconciliation",
+    "annual and vendor tables",
+    "annual per-vendor title lists",
+    "overlaps and CSV",
+    "dated affiliation union deduplication",
+    "unrelated TBS excluded",
+    "chart JSON and SVG labels",
+    "report inventory and links",
+    "all generated output hashes",
+    "Paramount+ and HBO Max membership and overlap, and Miramax minority-interest evidence"
+  ],
+  "summary": {
+    "annual_rows": 672,
+    "distinct_objects": 669,
+    "matched_objects": 501,
+    "assignments": 578,
+    "unmatched_objects": 168,
+    "missing_metadata": 0,
+    "multi_vendor_objects": 73,
+    "vendor_counts": {
+      "Netflix": 149,
+      "Disney+": 142,
+      "Hulu": 57,
+      "Amazon Prime Video": 79,
+      "HBO Max": 77,
+      "Apple TV": 42,
+      "Crunchyroll": 1,
+      "YouTube": 4,
+      "Paramount+": 22,
+      "Peacock": 4,
+      "Viu": 1
+    }
+  },
+  "checker_sha256": "3f8ebf0f68bf756864f347ace0a6d2c9b199b2350f13a76fa9b367ce1a671176"
+}
