@@ -10,7 +10,7 @@ Aaron Zolla
 Sam Kolasa
 Dylan Feldman
 Jingyi Li
-
+Andrea Horbinski
 
 Art
 Center for New Media, University of California Berkeley 
