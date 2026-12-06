@@ -1,10 +1,10 @@
-Alpha60 is an art, humanities, media, and data project organized as a research lab. 
+Alpha60 is an art, humanities, media, and data project organized as a research lab.
 
-Principals<br>
+## *Principals*
 Abigail De Kosnik<br>
 Benjamin De Kosnik
 
-Researchers<br>
+### *Researchers*
 Jaclyn Zhou<br>
 Aaron Zolla<br>
 Sam Kolasa<br>
@@ -12,7 +12,7 @@ Dylan Feldman<br>
 Jingyi Li<br>
 Andrea Horbinski
 
-## *Art*
+### *Art*
 
 Center for New Media, University of California Berkeley<br>
 PARSE, Platform for Artistic Research, University of Gottenberg<br>
@@ -29,11 +29,12 @@ Erling Björgvinsson<br>
 Veronica Jackson<br>
 Eric Rodenbeck
 
-## *Systems (Software + Hardware + Data)*
+### *Systems (Software + Hardware + Data)*
 
 IPinfo<br>
 OpenAI<br>
 FOSS + linux communities<br>
+University of California Berkeley Active Archive Object Storage (AAOS)<br>
 Brewster Kahle<br>
 Ted Nelson<br>
 Andrew Erickson
