@@ -23,8 +23,10 @@ These are results from sampling peer swarms associated with *media objects* bein
 
 ## Background
 - [intro](docs/intro.md)
+- [thanks](docs/thanks.md)
 - [distribution, platforms, and vendors](docs/platforms-distributors-ott-vendors.md)
 - [slices](docs/slices.md)
+
 
 <div style="height: 50px;"></div>
 

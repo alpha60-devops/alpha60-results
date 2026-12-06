@@ -1,8 +1,6 @@
 
 Alpha60 is a long-term study of media on the distributed internet, focusing on streaming film and television, but also including examples of other media including 3d gun files and hacks/leaks from the transparency collective Distributed Denial of Secrets.
 
-This fall, we will start with groupings of streaming tv, and depending on the progress we make with those data sets, we will be widening the scope to include the UKR-RUS cyberwar leaks.
-
 About our technical background and scope.
 
 There are three parts to alpha60 compute infrastructure:
