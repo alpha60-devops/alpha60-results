@@ -31,7 +31,7 @@ Search by title or collection key. For example, **world cup** or **kung fu socce
 <button id="media-search-more" type="button" hidden>Show more results</button>
 <div id="media-search-fallback">
 <p>Browse by year. Each link opens the sample cache audit for that media object.</p>
-<p>Historical windows and their data downloads appear in the collection rosters. <a href="https://alpha60-devops.github.io/alpha60-results-black-led/">African American Media</a> · <a href="https://alpha60-devops.github.io/alpha60-results/collections/dragons/">Dragons</a> · <a href="https://alpha60-devops.github.io/alpha60-results-star-wars-universe/">Star Wars Universe</a></p>
+<p>Historical windows and their data downloads appear in the collection rosters. <a href="https://alpha60-devops.github.io/alpha60-african-american-media/">African American Media</a> · <a href="https://alpha60-devops.github.io/alpha60-results-dragons/">Dragons</a> · <a href="https://alpha60-devops.github.io/alpha60-results-star-wars-universe/">Star Wars Universe</a></p>
 <details open><summary>2026 — 98 audits</summary>
 <ul>
 <li><a href="https://alpha60-devops.github.io/alpha60-results-2026/docs/itemized/world-cup-2026-sample-cache-audit.html">2026 FIFA World Cup — world-cup-2026</a></li>
