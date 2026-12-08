@@ -1,0 +1,82 @@
+name: Check published collections and annual audits
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [results-published]
+  schedule:
+    - cron: '27 9 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/refresh-collections.yml', '.github/scripts/**', '_data/collection_sources.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: results-catalog-refresh
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the published annual revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          for year in {2017..2026}; do
+            name="alpha60-results-$year"
+            repo="alpha60-devops/$name"
+            dest="$RUNNER_TEMP/annual/$name"
+            git clone --quiet --single-branch --branch main --depth=1 --filter=blob:none --no-checkout "https://github.com/$repo.git" "$dest"
+            sha=$(git -C "$dest" rev-parse HEAD)
+            pages=$(gh api --method GET "repos/$repo/deployments" -f environment=github-pages -f sha="$sha" --jq '.[0].statuses_url // empty')
+            if [[ -z "$pages" || "$(gh api "$pages" --jq '.[0].state // empty')" != success ]]; then
+              echo "$repo is waiting for a successful Pages deployment of $sha"
+              exit 1
+            fi
+            git -C "$dest" sparse-checkout set --no-cone '/docs/itemized/*-sample-cache-audit.md'
+            git -C "$dest" checkout --quiet main
+          done
+      - name: Verify live files and rebuild the catalog
+        run: |
+          python3 .github/scripts/sync-collection-releases.py --site .
+          python3 .github/scripts/build-results-search.py --source-root "$RUNNER_TEMP/annual" --site .
+      - name: Propose the verified pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add _data/collection_releases.json docs/media-object-search.md resources/collection-audits.json resources/collection-audit-links.js resources/media-object-search.* index.md
+          if git diff --cached --quiet; then
+            echo 'The catalog matches the published releases.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          digest=$(git diff --cached --binary | sha256sum | cut -c1-16)
+          branch="refresh/results-$digest"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          {
+            echo 'Update the hub to the verified annual audits and collection figures.'
+            echo
+            jq -r '.collections[] | "- \(.title) · \(.sample_count) samples · [\(.release)](\(.manifest_url))"' _data/collection_releases.json
+            echo
+            git diff --cached --stat
+          } > "$RUNNER_TEMP/results-refresh.md"
+          if ! git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+            git switch -c "$branch"
+            git commit -m 'Refresh published collection and annual results'
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          if [[ -z "$(gh pr list --head "$branch" --json number --jq '.[0].number // empty')" ]]; then
+            if ! gh pr create --head "$branch" --base main --title 'Refresh published collection and annual results' --body-file "$RUNNER_TEMP/results-refresh.md"; then
+              echo "Verified branch available for review: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1" >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          fi

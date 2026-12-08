@@ -1,0 +1,102 @@
+.annual-results-graph {
+  margin: 1.25rem 0;
+  position: relative;
+}
+.annual-results-plot {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.annual-results-plot svg {
+  cursor: crosshair;
+  display: block;
+  height: auto;
+  min-width: 42rem;
+  width: 100%;
+}
+.annual-results-plot .izzi-line-series :is(polyline, circle, text) {
+  cursor: pointer;
+}
+.annual-results-plot .series-label text {
+  pointer-events: bounding-box;
+}
+.annual-results-plot .weekly-point {
+  opacity: 0;
+}
+.annual-results-plot [data-izzi-layout]:not([data-hover-ready]) .izzi-line-series:is(:hover, :focus-within) .weekly-point {
+  opacity: 1;
+}
+/* JavaScript resolves overlapping dots by distance. Without it each dot
+   receives pointer events and exposes its native SVG title. */
+.annual-results-plot [data-hover-ready] .weekly-point {
+  pointer-events: none;
+}
+.annual-results-plot [data-active-series] .izzi-line-series:not(.is-active) {
+  opacity: .2;
+}
+.annual-results-plot .is-active polyline {
+  stroke: red !important;
+}
+.annual-results-plot .is-active .weekly-point {
+  opacity: 1;
+  fill: red !important;
+}
+.annual-results-plot .is-active .series-label text {
+  font-size: 18pt;
+}
+.annual-results-plot .weekly-point.is-inspected {
+  r: 6.5px;
+  stroke: #222 !important;
+  stroke-width: 1.5px !important;
+}
+.annual-results-graph output:not([hidden]) {
+  display: block;
+  margin: .5rem 0;
+}
+.annual-results-graph output.at-point:not([hidden]) {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  width: max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: .3rem .6rem;
+  border-radius: .25rem;
+  background: #202124;
+  color: white;
+  font-size: .875rem;
+}
+
+.kusama-orbit {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  border: 1px solid #777;
+  border-radius: .4rem;
+  box-shadow: 0 2px 8px #0003;
+}
+.kusama-orbit svg {
+  display: block;
+  max-width: none;
+}
+.kusama-orbit [role="button"] { cursor: pointer; }
+.kusama-orbit [role="button"]:focus-visible { outline: none; }
+.kusama-orbit [role="button"] text { pointer-events: bounding-box; }
+.kusama-orbit :is([aria-pressed="true"], [role="button"]:hover, [role="button"]:focus) circle:last-of-type {
+  fill: #c21717 !important;
+  stroke: #a00 !important;
+}
+.kusama-orbit :is([role="button"]:hover, [role="button"]:focus) text {
+  fill: #a00 !important;
+  text-decoration: underline;
+}
+.kusama-orbit [role="button"]:focus-visible circle:last-of-type {
+  /* A 2 px stroke on a 4 px radius keeps the focus ring inside the 5 px dot. */
+  r: 4px;
+  fill: white !important;
+  stroke-opacity: 1 !important;
+  stroke-width: 2px !important;
+}

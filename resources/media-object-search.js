@@ -7,10 +7,10 @@
       .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   }
 
-  function search(records, query) {
+  function search(records, query, collection = '') {
     const normalized = normalize(query);
     const terms = normalized.split(' ').filter(Boolean);
-    return records.map(record => {
+    return records.filter(record => !collection || record.collections?.includes(collection)).map(record => {
       const key = normalize(record.key);
       const title = normalize(record.title);
       const haystack = `${title} ${key}`;
@@ -52,6 +52,7 @@
   const form = document.getElementById('media-search-form');
   if (!form || !script) return;
   const input = document.getElementById('media-search-query');
+  const collection = document.getElementById('media-search-collection');
   const status = document.getElementById('media-search-status');
   const list = document.getElementById('media-search-results');
   const fallback = document.getElementById('media-search-fallback');
@@ -61,7 +62,7 @@
   let limit = 50;
 
   function render() {
-    const matches = search(records, input.value);
+    const matches = search(records, input.value, collection?.value);
     const visible = matches.slice(0, limit);
     list.replaceChildren();
     for (const record of visible) {
@@ -87,20 +88,25 @@
     return response.json();
   }).then(catalog => {
     records = validateCatalog(catalog);
-    input.value = new URL(location.href).searchParams.get('q') || '';
+    const query = new URL(location.href).searchParams;
+    input.value = query.get('q') || '';
+    if (collection) collection.value = query.get('collection') || '';
     form.hidden = false;
     list.hidden = false;
     fallback.hidden = true;
     input.addEventListener('input', () => { limit = 50; render(); });
-    form.addEventListener('submit', event => {
-      event.preventDefault();
+    function applyFilters() {
       const url = new URL(location.href);
       if (input.value.trim()) url.searchParams.set('q', input.value.trim());
       else url.searchParams.delete('q');
+      if (collection?.value) url.searchParams.set('collection', collection.value);
+      else url.searchParams.delete('collection');
       history.replaceState(null, '', url);
       limit = 50;
       render();
-    });
+    }
+    collection?.addEventListener('change', applyFilters);
+    form.addEventListener('submit', event => { event.preventDefault(); applyFilters(); });
     more.addEventListener('click', () => { limit += 50; render(); });
     render();
   }).catch(() => {

@@ -1,0 +1,12 @@
+.collection-report { max-width: 74rem; margin: 0 auto; overflow-wrap: anywhere; }
+.collection-report details { margin: 1rem 0; }
+.collection-report table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.collection-report th, .collection-report td { padding: .4rem .6rem; border-bottom: 1px solid #c9d4d2; text-align: left; }
+.collection-report caption { text-align: left; font-weight: bold; margin: .75rem 0; }
+.collection-scroll { overflow-x: auto; max-width: 100%; }
+.collection-maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.collection-maps figure { margin: 0; }
+.collection-maps img { width: 100%; height: auto; }
+.collection-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; padding: 0; }
+.collection-legend span { display: inline-block; height: .8rem; width: 1rem; margin-right: .3rem; border: 1px solid #53635f; }
+.collection-report :focus-visible { outline: 2px solid #12527a; outline-offset: 2px; }

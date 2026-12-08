@@ -2,6 +2,27 @@
 
 Workflow for creating a GitHub Pages site from a empty git repository.
 
+## Publish a collection release
+
+Each collection owns its selection in `collection.json`. A sample is identified by its key and its start and end dates. To issue a correction, set a new release date and keep the previous release directory. From the Alpha60 tools checkout, build the figures and check every weekly observation and each country map against the original inputs.
+
+```bash
+python3 scripts/build-collection-results.py --source-root "$sources" --izzi "$izzi" \
+  --site "$collection" --catalog "$hub/resources/media-object-search.json"
+python3 tests/check-collection-release.py --source-root "$sources" --site "$collection"
+```
+
+Commit the pages, includes, manifest and dated downloads together. After Pages has deployed, add its stable ID and repository to `_data/collection_sources.json` in the hub. A collection served inside this hub can also specify `path` as `collections/<id>`. Test the landing page and comparison on desktop, touch and without JavaScript. For rebuilding a dated release, omit `--catalog` to use the annual audit revisions saved with that edition.
+
+The hub checks for published changes daily at 09:27 UTC. A maintainer can also run **Check published collections and annual audits** from Actions, or a publishing job with access to the hub can send a `results-published` repository dispatch. The job checks successful annual deployments, compares each collection manifest with its published Git revision and verifies every dated download by SHA-256. It then proposes updated pins and search files for review. A failed check leaves the last published index in place. To run the same checks locally after the annual sites deploy:
+
+```bash
+python3 .github/scripts/sync-collection-releases.py --site .
+python3 .github/scripts/build-results-search.py --source-root "$sources" --site .
+```
+
+The directory links the exact Git revision of each release. The audit-to-collection map only joins matching dates and supports overlapping collections. The annual page always includes a native search link. The dated chart controls and styles have a shared release with file checksums. [Chart controls and styles](../resources/collection-ui/2026-12-07/manifest.json) · [Refresh workflow](https://github.com/alpha60-devops/alpha60-results/blob/main/.github/workflows/refresh-collections.yml)
+
 ## Define Partition
 
 Pick a group of media objects for analysis from items that alpha60 has
@@ -18,8 +39,7 @@ Some existing slices:
 - AAPI-led is a group of media objects that have acting leads by Asian
 American and Pacific Islander actors.
 
-- Black-led is a group of media objects that have acting leads by African
-American actors.
+- African American Media contains a historical curated roster and separately labeled Round 3 studies.
 
 - Animation is a group of media objects that have as a genre the union
   of animation and anime.
@@ -28,7 +48,7 @@ American actors.
 and set in the galaxy “far, far away” first envisioned by George Lucas
 in the 1970s.
 
-- Dragons is a group of media objects that are fantasy genre.
+- Dragons covers Game of Thrones, House of the Dragon and A Knight of the Seven Kingdoms.
 
 - Sports is a group of media objects that track sporting events, like
   the Olympics and the World Cup.

@@ -1,0 +1,24 @@
+<nav aria-labelledby="media-collections">
+  <h3 id="media-collections">Media collections</h3>
+  <ul>
+  {% for collection in site.data.collection_releases.collections %}
+    <li>
+      <a href="{{ collection.homepage | escape }}"><strong>{{ collection.title | escape }}</strong></a>
+      <p>{{ collection.scope | escape }} {{ collection.sample_count }} samples from <time>{{ collection.start }}</time> to <time>{{ collection.end }}</time>.</p>
+      <p><a href="{{ collection.homepage | append: collection.study | escape }}">Compare weekly results and maps</a> ·
+         <a href="{{ '/docs/media-object-search.html' | relative_url }}?collection={{ collection.id | url_encode }}">Find annual audits</a> ·
+         <a href="{{ collection.manifest_url | escape }}">Cite the {{ collection.release }} release</a></p>
+    </li>
+  {% endfor %}
+  {% assign dragons = site.data.collection_releases.collections | where: 'id', 'dragons' %}
+  {% if dragons.size == 0 %}
+    <li><a href="{{ '/collections/dragons/' | relative_url }}"><strong>Dragons</strong></a>
+      <p>Annual audits of Game of Thrones, House of the Dragon and A Knight of the Seven Kingdoms.</p>
+      <p><a href="{{ '/collections/dragons/docs/dragons-premieres.html#weekly-comparison' | relative_url }}">Compare the two season premieres</a></p></li>
+  {% endif %}
+    <li><a href="https://alpha60-devops.github.io/alpha60-asian-american-media/">Asian American Media</a> ·
+        <a href="https://alpha60-devops.github.io/alpha60-asian-american-media/docs/aam.html#graphs">Annual cohort graphs</a></li>
+    <li><a href="https://alpha60-devops.github.io/alpha60-results-animation/">Animation</a></li>
+    <li><a href="https://alpha60-devops.github.io/alpha60-results-whiteness/">White-led</a></li>
+  </ul>
+</nav>
