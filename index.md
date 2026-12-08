@@ -49,11 +49,11 @@ These are results from sampling peer swarms associated with *media objects* bein
 
 - Media Collections
   - [animation](https://alpha60-devops.github.io/alpha60-results-animation)
-  - [asian american media](https://alpha60-devops.github.io/alpha60-asian-american-media)
-  - [african american media](https://alpha60-devops.github.io/alpha60-results-black-led)
+  - [Asian American Media](https://alpha60-devops.github.io/alpha60-asian-american-media/)
+  - [African American Media](https://alpha60-devops.github.io/alpha60-results-black-led/)
   - [white-led](https://alpha60-devops.github.io/alpha60-results-whiteness)
-  - [star wars universe](https://alpha60-devops.github.io/alpha60-results-star-wars-universe)
-  - [dragons](https://alpha60-devops.github.io/alpha60-results-dragons)
+  - [Star Wars Universe](https://alpha60-devops.github.io/alpha60-results-star-wars-universe/)
+  - Dragons · Collection site in preparation, December 7, 2026. [House of the Dragon sample audit](https://alpha60-devops.github.io/alpha60-results-2026/docs/itemized/house-of-the-dragon-308-sample-cache-audit.html).
 
 - [leaks](https://alpha60-devops.github.io/alpha60-results-leaks)
 
