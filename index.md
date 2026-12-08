@@ -33,11 +33,7 @@ These are results from sampling peer swarms associated with *media objects* bein
 ## Results, Commentary
 - [Search media objects](docs/media-object-search.html)
 
-- [Region Top {{ site.data.region_rankings.top_n }}](docs/region-top.html) across the full annual samples
-
-{::nomarkdown}
-{% include collection-directory.html %}
-{:/}
+- [Region Top {{ site.data.region_rankings.top_n }}](docs/region-top.html)
 
 - Year
 	- [2026](https://alpha60-devops.github.io/alpha60-results-2026/)
@@ -50,6 +46,8 @@ These are results from sampling peer swarms associated with *media objects* bein
 	- [2019](https://alpha60-devops.github.io/alpha60-results-2019/)
 	- [2018](https://alpha60-devops.github.io/alpha60-results-2018/)
 	- [2017](https://alpha60-devops.github.io/alpha60-results-2017/)
+
+{% include collection-directory.md %}
 
 - [leaks](https://alpha60-devops.github.io/alpha60-results-leaks)
 
