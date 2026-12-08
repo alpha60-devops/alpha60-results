@@ -21,7 +21,7 @@ python3 .github/scripts/sync-collection-releases.py --site .
 python3 .github/scripts/build-results-search.py --source-root "$sources" --site .
 ```
 
-The directory links the exact Git revision of each release. The audit-to-collection map only joins matching dates and supports overlapping collections. The annual page always includes a native search link. The dated chart controls and styles have a shared release with file checksums. [Chart controls and styles](../resources/collection-ui/2026-12-07/manifest.json) · [Refresh workflow](https://github.com/alpha60-devops/alpha60-results/blob/main/.github/workflows/refresh-collections.yml)
+The directory links the exact Git revision of each release. The audit-to-collection map only joins matching dates and supports overlapping collections. The annual page always includes a native search link. Each pin records a shared chart UI version. The hub verifies the exact control and stylesheet bytes against that bundle. Publish a new bundle under `resources/collection-ui/<date>/` before adopting new chart controls. [Chart controls and styles](../resources/collection-ui/2026-12-07/manifest.json) · [Refresh workflow](https://github.com/alpha60-devops/alpha60-results/blob/main/.github/workflows/refresh-collections.yml)
 
 ## Define Partition
 

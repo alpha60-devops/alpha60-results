@@ -12,6 +12,8 @@ import time
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
+UI_FILES = ('annual-results-graph.css', 'collection-results.css', 'izzi-weekly-graph-hover.js')
+
 
 def download(url):
     headers = {'User-Agent': 'alpha60-collection-release-check'}
@@ -47,6 +49,7 @@ def release_entry(source, revision, raw):
     fields = ('id','title','scope','homepage','start','end','sample_count','weekly_observations','study','release')
     result = {k: manifest[k] for k in fields}
     result.update(repository='alpha60-devops/' + repo, revision=revision, manifest_sha256=signed,
+                  ui_files={name: manifest['files'][name] for name in UI_FILES},
                   manifest_url=f'https://raw.githubusercontent.com/alpha60-devops/{repo}/{revision}/{prefix}collection-manifest.json',
                   members=[{k:s[k] for k in ('sample','annual_key','audit_url','start','end')} for s in samples])
     return result
@@ -87,10 +90,26 @@ def published(source, previous):
         list(workers.map(check_file, files.items()))
     if previous and previous['repository'] == entry['repository']:
         if previous['manifest_sha256'] == entry['manifest_sha256']:
-            return previous
+            entry.update(revision=previous['revision'], manifest_url=previous['manifest_url'])
+            return entry
         if previous['release'] >= entry['release']:
             raise ValueError(f'{repo} needs a new dated release for changed results')
     return entry
+
+
+def pin_ui_versions(site, entries):
+    versions = {}
+    for path in sorted((site / 'resources/collection-ui').glob('*/manifest.json')):
+        files = json.loads(path.read_bytes())['files']
+        for name in UI_FILES:
+            if hashlib.sha256((path.parent/name).read_bytes()).hexdigest() != files[name]:
+                raise ValueError(f'Shared UI checksum differs for {path.parent.name}/{name}')
+        versions[path.parent.name] = {name: files[name] for name in UI_FILES}
+    for entry in entries:
+        version = next((v for v, hashes in versions.items() if hashes == entry['ui_files']), None)
+        if not version:
+            raise ValueError(f"{entry['title']} requires an independently published chart UI version")
+        entry['ui_version'] = version
 
 
 def main():
@@ -104,6 +123,7 @@ def main():
         raise ValueError('Duplicate collection in registry')
     prior={c['id']:c for c in json.loads(lock.read_bytes())['collections']} if lock.exists() else {}
     entries=[published(s,prior.get(s['id'])) for s in sources]
+    pin_ui_versions(args.site, entries)
     output=json.dumps({'schema':'alpha60-collection-directory/1','collections':entries},indent=2,ensure_ascii=False)+'\n'
     tmp=lock.with_suffix('.tmp')
     tmp.write_text(output)
